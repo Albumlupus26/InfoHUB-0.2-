@@ -1,0 +1,317 @@
+/* =========================
+   GLOBAL RESET & BASE
+   ========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f4f7;
+    color: #222;
+    font-size: 14px;
+}
+
+/* =========================
+   LINKS
+   ========================= */
+a {
+    color: #7a1fa2;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   TOP BAR
+   ========================= */
+#topbar {
+    background: linear-gradient(to right, #6a1b9a, #b71c1c);
+    color: #fff;
+    padding: 8px 12px;
+    border-bottom: 1px solid #4a148c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#topbar span {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#topbar button {
+    background: #ffffff;
+    color: #6a1b9a;
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#topbar button:hover {
+    background: #eee;
+}
+
+/* =========================
+   MAIN LAYOUT
+   ========================= */
+#container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+}
+
+/* =========================
+   SIDEBAR
+   ========================= */
+#sidebar {
+    width: 200px;
+    padding: 10px;
+    background: #f0f0f5;
+    border-right: 1px solid #ccc;
+}
+
+#sidebar h3 {
+    margin-top: 0;
+    font-size: 14px;
+    color: #6a1b9a;
+}
+
+.sidebar-item {
+    padding: 6px 4px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #333;
+}
+
+.sidebar-item:hover {
+    background: #e6e6ee;
+}
+
+/* =========================
+   FEED AREA
+   ========================= */
+#feed {
+    flex: 1;
+    padding: 10px;
+}
+
+/* =========================
+   POST CREATION BOX
+   ========================= */
+#postBox {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+#postBox textarea {
+    width: 100%;
+    resize: vertical;
+    border: 1px solid #bbb;
+    padding: 6px;
+    font-size: 13px;
+}
+
+#postBox input {
+    width: 100%;
+    border: 1px solid #bbb;
+    padding: 5px;
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+#postBox button {
+    margin-top: 6px;
+    padding: 5px 10px;
+    background: #6a1b9a;
+    color: white;
+    border: 1px solid #4a148c;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#postBox button:hover {
+    background: #5a1785;
+}
+
+/* =========================
+   POSTS
+   ========================= */
+.post {
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.post .author {
+    font-weight: bold;
+    font-size: 13px;
+    color: #b71c1c;
+}
+
+.post .time {
+    font-size: 11px;
+    color: #777;
+}
+
+.post .content {
+    margin: 6px 0;
+    font-size: 13px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.post .tags {
+    font-size: 11px;
+    color: #6a1b9a;
+}
+
+/* =========================
+   COMMENTS
+   ========================= */
+.comment-box {
+    margin-top: 6px;
+}
+
+.comment-box input {
+    width: 100%;
+    padding: 4px;
+    font-size: 12px;
+    border: 1px solid #bbb;
+}
+
+.comment {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px dotted #ccc;
+    font-size: 12px;
+}
+
+.comment b {
+    color: #6a1b9a;
+}
+
+/* =========================
+   LOGIN SCREEN
+   ========================= */
+#loginScreen {
+    max-width: 300px;
+    margin: 120px auto;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #ccc;
+}
+
+#loginScreen h2 {
+    text-align: center;
+    margin-top: 0;
+    color: #6a1b9a;
+}
+
+#loginScreen input {
+    width: 100%;
+    padding: 6px;
+    margin-bottom: 6px;
+    border: 1px solid #bbb;
+}
+
+#loginScreen button {
+    width: 100%;
+    padding: 6px;
+    background: #b71c1c;
+    color: white;
+    border: 1px solid #8e0000;
+    cursor: pointer;
+}
+
+#loginScreen button:hover {
+    background: #9f1818;
+}
+
+/* ====== FOOTER ====== */
+#footer {
+    background: #1a1a1a;
+    border-top: 2px solid #c41e3a;
+    padding: 20px;
+    margin-top: 40px;
+    text-align: center;
+}
+
+#sizeControl {
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+#sizeControl label {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+#sizeSlider {
+    width: 150px;
+    height: 6px;
+    border-radius: 3px;
+    background: #2d2d2d;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+#sizeSlider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #c41e3a;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#sizeSlider::-webkit-slider-thumb:hover {
+    background: #ff6b6b;
+    transform: scale(1.2);
+}
+
+#sizeSlider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #c41e3a;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+#sizeSlider::-moz-range-thumb:hover {
+    background: #ff6b6b;
+    transform: scale(1.2);
+}
+
+#sizeValue {
+    color: #e0e0e0;
+    min-width: 40px;
+}
+
+#asciiArt {
+    font-family: 'Courier New', monospace;
+    color: #ff6b6b;
+    background: #0f0f0f;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #2d2d2d;
+    overflow-x: auto;
+    font-size: 10px;
+    line-height: 1.2;
+    margin: 0;
+    transition: font-size 0.2s ease;
+}

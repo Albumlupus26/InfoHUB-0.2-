@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InfoHUB – Student Resource Network</title>
+
+<style>
+/* ====== BASIC RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+/* ====== TOP BAR ====== */
+#topbar {
+    background: linear-gradient(to right, #1a1a1a, #2d0a0a);
+    border-bottom: 2px solid #c41e3a;
+    color: white;
+    padding: 12px 20px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(196, 30, 58, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#topbar span {
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #ff6b6b;
+}
+
+#userInfo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #e0e0e0;
+}
+
+#topbar button {
+    background: #c41e3a;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#topbar button:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+}
+
+/* ====== LAYOUT ====== */
+#container {
+    display: flex;
+    max-width: 1200px;
+    margin: auto;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ====== LEFT SIDEBAR ====== */
+#sidebar {
+    width: 220px;
+    background: #1a1a1a;
+    padding: 15px;
+    font-size: 14px;
+    border-radius: 6px;
+    border-left: 3px solid #c41e3a;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    height: fit-content;
+    position: sticky;
+    top: 70px;
+}
+
+#sidebar h3 {
+    color: #ff6b6b;
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #b0b0b0;
+}
+
+.sidebar-item:hover {
+    background: #2d0a0a;
+    padding-left: 16px;
+    color: #ff6b6b;
+}
+
+.sidebar-item.active {
+    background: #c41e3a;
+    color: white;
+    border-left: 3px solid #ff6b6b;
+}
+
+/* ====== MAIN FEED ====== */
+#feed {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ====== POST BOX ====== */
+#postBox {
+    background: #1a1a1a;
+    border-radius: 6px;
+    border: 1px solid #2d0a0a;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+#postBox h3 {
+    color: #ff6b6b;
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+#postBox textarea,
+#postBox input {
+    width: 100%;
+    margin-bottom: 10px;
+    font-size: 14px;
+    padding: 10px;
+    border: 1px solid #2d2d2d;
+    border-radius: 4px;
+    font-family: inherit;
+    resize: vertical;
+    background: #0f0f0f;
+    color: #e0e0e0;
+}
+
+#postBox textarea:focus,
+#postBox input:focus {
+    outline: none;
+    border-color: #c41e3a;
+    box-shadow: 0 0 8px rgba(196, 30, 58, 0.5);
+}
+
+#postBox textarea::placeholder,
+#postBox input::placeholder {
+    color: #555;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+}
+
+#postBox button {
+    background: #c41e3a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+#postBox button:hover {
+    background: #ff6b6b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 30, 58, 0.5);
+}
+
+#postBox button:active {
+    transform: translateY(0);
+}
+
+.clear-btn {
+    background: #3a3a3a !important;
+}
+
+.clear-btn:hover {
+    background: #555 !important;
+}
+
+/* ====== POSTS ====== */
+.post {
+    background: #1a1a1a;
+    border-radius: 6px;
+    border: 1px solid #2d2d2d;
+    margin-bottom: 15px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.post:hover {
+    border-color: #c41e3a;
+    box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 10px;
+}
+
+.post .author {
+    font-weight: bold;
+    color: #ff6b6b;
+    font-size: 15px;
+}
+
+.post .time {
+    font-size: 12px;
+    color: #666;
+}
+
+.post .content {
+    margin: 10px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.5;
+    color: #d0d0d0;
+}
+
+.post .tags {
+    font-size: 12px;
+    color: #ff9999;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    background: #2d0a0a;
+    padding: 3px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid #c41e3a;
+    color: #ff6b6b;
+}
+
+.tag:hover {
+    background: #c41e3a;
+    color: white;
+}
+
+.post-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.post-actions button {
+    background: none;
+    border: 1px solid #2d2d2d;
+    cursor: pointer;
+    color: #ff6b6b;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+.post-actions button:hover {
+    background: #2d0a0a;
+    border-color: #c41e3a;
+}
+
+.delete-btn {
+    color: #ff6b6b !important;
+}
+
+.delete-btn:hover {
+    background: #3a0a0a !important;
+}
+
+/* ====== COMMENTS ====== */
+.comment-box {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    border-top: 1px solid #2d2d2d;
+    padding-top: 10px;
+}
+
+.comment-box input {
+    flex: 1;
+    font-size: 12px;
+    padding: 6px 8px;
+    border: 1px solid #2d2d2d;
+    border-radius: 3px;
+    background: #0f0f0f;
+    color: #e0e0e0;
+}
+
+.comment-box input::placeholder {
+    color: #555;
+}
+
+.comment-box input:focus {
+    outline: none;
+    border-color: #c41e3a;
+    box-shadow: 0 0 5px rgba(196, 30, 58, 0.3);
+}
+
+.comment-box button {
+    background: #c41e3a;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.comment-box button:hover {
+    background: #ff6b6b;
+}
+
+.comments-container {
+    margin-top: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.comment {
+    font-size: 13px;
+    margin-top: 8px;
+    border-left: 3px solid #c41e3a;
+    padding-left: 10px;
+    background: #0f0f0f;
+    padding: 6px 10px;
+    border-radius: 3px;
+    color: #c0c0c0;
+}
+
+.comment b {
+    color: #ff6b6b;
+}
+
+/* ====== LOGIN ====== */
+#loginScreen {
+    max-width: 400px;
+    margin: 80px auto;
+    background: #1a1a1a;
+    border-radius: 6px;
+    border: 2px solid #c41e3a;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(196, 30, 58, 0.3);
+}
+
+#loginScreen h2 {
+    text-align: center;
+    color: #ff6b6b;
+    margin-bottom: 8px;
+    font-size: 32px;
+    letter-spacing: 1px;
+}
+
+#loginScreen p {
+    text-align: center;
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+#loginScreen input {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #2d2d2d;
+    border-radius: 4px;
+    font-family: inherit;
+    background: #0f0f0f;
+    color: #e0e0e0;
+}
+
+#loginScreen input::placeholder {
+    color: #555;
+}
+
+#loginScreen input:focus {
+    outline: none;
+    border-color: #c41e3a;
+    box-shadow: 0 0 8px rgba(196, 30, 58, 0.5);
+}
+
+#loginScreen button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #c41e3a, #8b1428);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#loginScreen button:hover {
+    background: linear-gradient(to right, #ff6b6b, #c41e3a);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 30, 58, 0.5);
+}
+
+/* ====== EMPTY STATE ====== */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.empty-state h3 {
+    color: #ff6b6b;
+    margin-bottom: 10px;
+}
+
+/* ====== NOTIFICATIONS ====== */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #2d8a3a;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 4px;
+    border-left: 4px solid #4caf50;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    animation: slideIn 0.3s ease;
+    z-index: 1000;
+}
+
+.notification[style*="background: #f44336"] {
+    border-left-color: #f44336;
+}
+
+.notification[style*="background: #2196f3"] {
+    border-left-color: #2196f3;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* ====== SCROLLBAR ====== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c41e3a;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ff6b6b;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    #container {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    #sidebar {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        position: static;
+    }
+
+    #sidebar h3 {
+        flex-basis: 100%;
+    }
+
+    .sidebar-item {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    #topbar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    #loginScreen {
+        margin: 40px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+    <h2>📚 InfoHUB</h2>
+    <p>Student Resource Network</p>
+    <input id="usernameInput" placeholder="Enter your name" maxlength="30">
+    <button onclick="login()">Login to InfoHUB</button>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+    <div id="topbar">
+        <span>📚 InfoHUB</span>
+        <div id="userInfo">
+            <span id="currentUsername"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div id="container">
+        <div id="sidebar">
+            <h3>Resources</h3>
+            <div class="sidebar-item active" onclick="filterPosts('all', this)">📁 All Posts</div>
+            <div class="sidebar-item" onclick="filterPosts('code', this)">💻 Code</div>
+            <div class="sidebar-item" onclick="filterPosts('project', this)">🛠️ Projects</div>
+            <div class="sidebar-item" onclick="filterPosts('research', this)">📄 Research</div>
+            <div class="sidebar-item" onclick="filterPosts('link', this)">🔗 Links</div>
+            <div class="sidebar-item" onclick="filterPosts('help', this)">🆘 Help Wanted</div>
+        </div>
+
+        <div id="feed">
+            <div id="postBox">
+                <h3>Share Knowledge</h3>
+                <textarea id="postContent" rows="4" placeholder="Share code, project ideas, research papers, or useful resources..."></textarea>
+                <input id="postTags" placeholder="Tags (code, project, research, link, help) - comma separated">
+                <div class="button-group">
+                    <button onclick="addPost()">📤 Post</button>
+                    <button class="clear-btn" onclick="clearPostForm()">Clear</button>
+                </div>
+            </div>
+
+            <div id="posts"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentUser = localStorage.getItem("user");
+let posts = JSON.parse(localStorage.getItem("posts") || "[]");
+let currentFilter = "all";
+
+/* ====== UTILITY FUNCTIONS ====== */
+function showNotification(message, type = 'success') {
+    const notification = document.createElement('div');
+    notification.className = 'notification';
+    notification.textContent = message;
+    if (type === 'error') notification.style.background = '#f44336';
+    if (type === 'info') notification.style.background = '#2196f3';
+    document.body.appendChild(notification);
+    setTimeout(() => notification.remove(), 3000);
+}
+
+function clearPostForm() {
+    document.getElementById("postContent").value = "";
+    document.getElementById("postTags").value = "";
+    document.getElementById("postContent").focus();
+}
+
+/* ====== AUTH ====== */
+function login() {
+    const name = document.getElementById("usernameInput").value.trim();
+    if (!name) {
+        showNotification("Please enter a name", 'error');
+        return;
+    }
+    if (name.length < 2) {
+        showNotification("Name must be at least 2 characters", 'error');
+        return;
+    }
+    localStorage.setItem("user", name);
+    location.reload();
+}
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("user");
+        location.reload();
+    }
+}
+
+/* ====== FILTER POSTS ====== */
+function filterPosts(category, element) {
+    currentFilter = category;
+    
+    // Update active state
+    document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    if (element) element.classList.add('active');
+    
+    renderPosts();
+}
+
+/* ====== POSTS ====== */
+function addPost() {
+    const content = document.getElementById("postContent").value.trim();
+    const tagsInput = document.getElementById("postTags").value.trim();
+
+    if (!content) {
+        showNotification("Post content cannot be empty", 'error');
+        return;
+    }
+
+    const tags = tagsInput ? tagsInput.split(',').map(t => t.trim().toLowerCase()) : ['general'];
+
+    posts.unshift({
+        id: Date.now(),
+        author: currentUser,
+        content,
+        tags,
+        time: new Date().toLocaleString(),
+        comments: [],
+        likes: 0
+    });
+
+    localStorage.setItem("posts", JSON.stringify(posts));
+    clearPostForm();
+    renderPosts();
+    showNotification("Post published successfully!");
+}
+
+function deletePost(postId) {
+    if (confirm("Are you sure you want to delete this post?")) {
+        posts = posts.filter(post => post.id !== postId);
+        localStorage.setItem("posts", JSON.stringify(posts));
+        renderPosts();
+        showNotification("Post deleted");
+    }
+}
+
+function addComment(postId, input) {
+    const commentText = input.value.trim();
+    if (!commentText) return;
+
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+        post.comments.push({
+            author: currentUser,
+            text: commentText,
+            time: new Date().toLocaleString()
+        });
+        localStorage.setItem("posts", JSON.stringify(posts));
+        input.value = "";
+        renderPosts();
+    }
+}
+
+function deleteComment(postId, commentIndex) {
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+        post.comments.splice(commentIndex, 1);
+        localStorage.setItem("posts", JSON.stringify(posts));
+        renderPosts();
+    }
+}
+
+function likePost(postId) {
+    const post = posts.find(p => p.id === postId);
+    if (post) {
+        post.likes = (post.likes || 0) + 1;
+        localStorage.setItem("posts", JSON.stringify(posts));
+        renderPosts();
+    }
+}
+
+/* ====== RENDER ====== */
+function renderPosts() {
+    const container = document.getElementById("posts");
+    container.innerHTML = "";
+
+    let filteredPosts = posts;
+    if (currentFilter !== 'all') {
+        filteredPosts = posts.filter(post => 
+            post.tags.some(tag => tag.toLowerCase().includes(currentFilter.toLowerCase()))
+        );
+    }
+
+    if (filteredPosts.length === 0) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <h3>No posts yet</h3>
+                <p>Be the first to share knowledge in this category!</p>
+            </div>
+        `;
+        return;
+    }
+
+    filteredPosts.forEach((post) => {
+        const div = document.createElement("div");
+        div.className = "post";
+        
+        const tagsHTML = post.tags.map(tag => 
+            `<span class="tag" onclick="filterPosts('${tag}', null)">#${tag}</span>`
+        ).join("");
+
+        div.innerHTML = `
+            <div class="post-header">
+                <div>
+                    <div class="author">${escapeHtml(post.author)}</div>
+                    <div class="time">${post.time}</div>
+                </div>
+                ${post.author === currentUser ? `<button class="delete-btn" onclick="deletePost(${post.id})">🗑️ Delete</button>` : ''}
+            </div>
+            <div class="content">${escapeHtml(post.content)}</div>
+            <div class="tags">${tagsHTML}</div>
+            <div class="post-actions">
+                <button onclick="likePost(${post.id})">👍 Like (${post.likes || 0})</button>
+                <button>💬 ${post.comments.length}</button>
+            </div>
+            <div class="comment-box">
+                <input placeholder="Write a comment..." onkeydown="if(event.key==='Enter') addComment(${post.id}, this)">
+                <button onclick="addComment(${post.id}, this.previousElementSibling)">Post</button>
+            </div>
+            <div class="comments-container">
+                ${post.comments.map((c, idx) =>
+                    `<div class="comment">
+                        <b>${escapeHtml(c.author)}:</b> ${escapeHtml(c.text)}
+                        <small style="display:block; color:#666; font-size:11px; margin-top:2px;">${c.time || 'just now'}</small>
+                        ${c.author === currentUser ? `<button style="background:none; border:none; color:#ff6b6b; cursor:pointer; font-size:11px; padding:0; margin-top:4px;" onclick="deleteComment(${post.id}, ${idx})">Delete</button>` : ''}
+                    </div>`
+                ).join("")}
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+/* ====== INIT ====== */
+if (currentUser) {
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    document.getElementById("currentUsername").textContent = `Welcome, ${currentUser}!`;
+    renderPosts();
+} else {
+    document.getElementById("usernameInput").focus();
+}
+
+// Enter key support for login
+document.addEventListener('DOMContentLoaded', function() {
+    const usernameInput = document.getElementById("usernameInput");
+    if (usernameInput) {
+        usernameInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+    }
+});
+</script>
+
+<!-- FOOTER WITH ASCII ART -->
+<div id="footer">
+    <div id="sizeControl">
+        <label for="sizeSlider">Font Size:</label>
+        <input type="range" id="sizeSlider" min="8" max="20" value="10">
+        <span id="sizeValue">10px</span>
+    </div>
+    <pre id="asciiArt">IIIIIIIIII                   ffffffffffffffff                HHHHHHHHH     HHHHHHHHHUUUUUUUU     UUUUUUUUBBBBBBBBBBBBBBBBB   
+I::::::::I                  f::::::::::::::::f               H:::::::H     H:::::::HU::::::U     U::::::UB::::::::::::::::B  
+I::::::::I                 f::::::::::::::::::f              H:::::::H     H:::::::HU::::::U     U::::::UB::::::BBBBBB:::::B 
+II::::::II                 f::::::fffffff:::::f              HH::::::H     H::::::HHUU:::::U     U:::::UUBB:::::B     B:::::B
+  I::::Innnn  nnnnnnnn     f:::::f       ffffffooooooooooo     H:::::H     H:::::H   U:::::U     U:::::U   B::::B     B:::::B
+  I::::In:::nn::::::::nn   f:::::f           oo:::::::::::oo   H:::::H     H:::::H   U:::::D     D:::::U   B::::B     B:::::B
+  I::::In::::::::::::::nn f:::::::ffffff    o:::::::::::::::o  H::::::HHHHH::::::H   U:::::D     D:::::U   B::::BBBBBB:::::B 
+  I::::Inn:::::::::::::::nf::::::::::::f    o:::::ooooo:::::o  H:::::::::::::::::H   U:::::D     D:::::U   B:::::::::::::BB  
+  I::::I  n:::::nnnn:::::nf::::::::::::f    o::::o     o::::o  H:::::::::::::::::H   U:::::D     D:::::U   B::::BBBBBB:::::B 
+  I::::I  n::::n    n::::nf:::::::ffffff    o::::o     o::::o  H::::::HHHHH::::::H   U:::::D     D:::::U   B::::B     B:::::B
+  I::::I  n::::n    n::::n f:::::f          o::::o     o::::o  H:::::H     H:::::H   U:::::D     D:::::U   B::::B     B:::::B
+  I::::I  n::::n    n::::n f:::::f          o::::o     o::::o  H:::::H     H:::::H   U::::::U   U::::::U   B::::B     B:::::B
+II::::::IIn::::n    n::::nf:::::::f         o:::::ooooo:::::oHH::::::H     H::::::HH U:::::::UUU:::::::U BB:::::BBBBBB::::::B
+I::::::::In::::n    n::::nf:::::::f         o:::::::::::::::oH:::::::H     H:::::::H  UU:::::::::::::UU  B:::::::::::::::::B 
+I::::::::In::::n    n::::nf:::::::f          oo:::::::::::oo H:::::::H     H:::::::H    UU:::::::::UU    B::::::::::::::::B  
+IIIIIIIIIInnnnnn    nnnnnnfffffffff            ooooooooooo   HHHHHHHHH     HHHHHHHHH      UUUUUUUUU      BBBBBBBBBBBBBBBBB</pre>
+</div>
+
+</body>
+</html>
